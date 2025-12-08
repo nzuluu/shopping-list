@@ -35,29 +35,29 @@
         const input = document.querySelector("input");
         const button = document.querySelector("button");
 
-        button.addEventListener("click", () => {
+        button.addEventListener("click", (event) => {
             event.preventDefault();
 
-            const storeItem = input.textContent;
-            input.textContent = "";
+            const storeItem = input.value;
+            input.value = "";
 
-            const listItem = document.querySelector("li");
-            const span = document.querySelector("span");
-            const btn = document.querySelector("button");
+            const listItem = document.createElement("li");
+            const listSpan = document.createElement("span");
+            const btn = document.createElement("button");
             
-            span.appendChild(listItem);
-            btn.appendChild(listItem);
+            listItem.appendChild(listSpan);
+            listItem.appendChild(btn);
 
-            span.textContent = storeItem;
+            listSpan.textContent = storeItem;
             btn.textContent = 'Delete';
             
-            listItem.append(list);
+            list.appendChild(listItem);
 
             btn.addEventListener("click", () => {
                 list.removeChild(listItem);
             });
 
-            focus(input);
+            input.focus();
         });
     </script>
   </body>
